@@ -1,10 +1,15 @@
 # mastermind-skills
 
+[![Lint](https://github.com/Ntizar/mastermind-skills/actions/workflows/lint.yml/badge.svg)](https://github.com/Ntizar/mastermind-skills/actions/workflows/lint.yml)
+[![Licencia](https://img.shields.io/badge/licencia-MIT-green?style=flat-square)](LICENSE)
+[![Formato](https://img.shields.io/badge/formato-SKILL.md_verificable-8A2BE2?style=flat-square)](#-el-contrato-de-formato)
+[![PRs](https://img.shields.io/badge/PRs-bienvenidas-brightgreen?style=flat-square)](CONTRIBUTING.md)
+
 Biblioteca global de **skills para agentes IA**: procedimientos verificables, no prompts.
 Nacieron dentro del sistema Mastermind y se abren aquí para que cualquier persona o equipo
 pueda usarlos, modificarlos y mejorarlos.
 
-## Qué hay dentro
+## 📦 Qué hay dentro
 
 | Skill | Para qué sirve |
 |---|---|
@@ -20,17 +25,29 @@ pueda usarlos, modificarlos y mejorarlos.
 Además: `plantillas/skill-template.md` (el formato), `scripts/lint_skills.py` (el gate) y
 CI que lo ejecuta en cada push y PR.
 
-## Filosofía
+## 💡 Filosofía
 
-- **La IA escribe programas deterministas; los programas hacen el trabajo.** El agente decide
-  y verifica; la rutina la ejecuta código reproducible, no improvisación.
-- **Sin prueba no hay «listo».** Un cierre se acredita con un SHA, un test que pasó, una URL
-  viva o un comando ejecutable. Lo demás es humo.
+```mermaid
+flowchart LR
+    A["🤖 La IA escribe<br/>programas deterministas"] --> B["⚙️ Los programas<br/>hacen el trabajo"]
+    B --> C["✅ El cierre se acredita<br/>SHA · test · URL viva · comando"]
+    C -->|"lo aprendido se escribe"| D["📚 skill nueva o mejorada"]
+    D --> A
+```
+
+- **Sin prueba no hay «listo».** Lo demás es humo.
 - **Los criterios se fijan antes de empezar**, no después de ver el resultado.
 - **El conocimiento circula en tres capas:** procedimiento (skill), hecho que aplica a todo
   (memoria), historia (nota). Elegir mal la capa es la forma más común de fabricar deuda.
 
-## Cómo usar una skill
+## 🚀 Cómo usar una skill
+
+```mermaid
+flowchart LR
+    S["📂 skills/&lt;nombre&gt;/"] -->|"copiar"| H["🤖 Hermes<br/>~/.hermes/skills/"]
+    S -->|"adaptar el formato"| O["🧩 Otros agentes"]
+    T["🏷️ tag o SHA fijo"] -->|"pinear"| E["🏢 Equipos:<br/>versión estable"]
+```
 
 1. Copia `skills/<nombre>/` al directorio de skills de tu agente.
    - Hermes Agent: `~/.hermes/skills/<nombre>/`
@@ -39,7 +56,7 @@ CI que lo ejecuta en cada push y PR.
    verificación. Los `references/` y `scripts/` adjuntos son parte de la skill.
 3. Léela antes de actuar, no después de fallar.
 
-## El contrato de formato
+## 📐 El contrato de formato
 
 Toda skill de esta biblioteca cumple:
 
@@ -51,18 +68,27 @@ Toda skill de esta biblioteca cumple:
 
 El lint (`python3 scripts/lint_skills.py skills/`) comprueba el contrato y bloquea lo que no lo cumple.
 
-## Contribuir
+## 🔀 Contribuir
+
+```mermaid
+flowchart LR
+    F["🍴 Fork / clone"] --> E["✏️ Edita o crea<br/>skills/&lt;nombre&gt;/"]
+    E --> L["✅ lint local en verde"]
+    L --> PR["🔀 Pull Request"]
+    PR --> CI["🤖 CI: lint"]
+    CI --> M["📦 Merge"]
+```
 
 Las PRs están abiertas: mejora una skill existente, añade una nueva o corrige una trampa.
 Reglas en [CONTRIBUTING.md](CONTRIBUTING.md). Resumen: una skill = un procedimiento, sin datos
 personales ni secretos, con el lint en verde.
 
-## Versiones fijas para equipos
+## 🏷️ Versiones fijas para equipos
 
 Una empresa o un equipo puede **pinear** una versión: usa un tag o un SHA de commit concreto
 en lugar de `main`. Así una skill «fija» no cambia bajo tus pies hasta que decides actualizar.
 Las versiones de cada skill viven en su frontmatter (`version:`).
 
-## Licencia
+## 📄 Licencia
 
 MIT — ver [LICENSE](LICENSE). Úsalo, modifícalo, compártelo.

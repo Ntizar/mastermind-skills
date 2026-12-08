@@ -84,7 +84,7 @@ token que funciona.
 Antes de depurar permisos, comprueba la precedencia:
 
 ```bash
-env | grep -iE 'TOKEN|API_KEY' | sed -E 's/=(.{6}).*/=\1.../'   # ¿qué hay exportado?
+printenv MI_VARIABLE >/dev/null && echo 'MI_VARIABLE exportada: pisa al fichero de secretos'   # comprueba por nombre, no enumeres todo el entorno
 env -u LA_VARIABLE python scripts/el_script.py                  # fuerza el valor del .env
 ```
 
