@@ -6,8 +6,8 @@
 [![PRs](https://img.shields.io/badge/PRs-bienvenidas-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
 Biblioteca global de **skills para agentes IA**: procedimientos verificables, no prompts.
-Nacieron dentro del sistema Mastermind y se abren aquí para que cualquier persona o equipo
-pueda usarlos, modificarlos y mejorarlos.
+Nacieron dentro del sistema Mastermind. Repositorio **privado**: la biblioteca es de uso interno
+y del equipo que David invite; se puede compartir skill a skill cuando se decida.
 
 ## 📦 Qué hay dentro
 
@@ -79,7 +79,7 @@ flowchart LR
     CI --> M["📦 Merge"]
 ```
 
-Las PRs están abiertas: mejora una skill existente, añade una nueva o corrige una trampa.
+Los colaboradores invitados pueden mejorar una skill existente, añadir una nueva o corregir una trampa.
 Reglas en [CONTRIBUTING.md](CONTRIBUTING.md). Resumen: una skill = un procedimiento, sin datos
 personales ni secretos, con el lint en verde.
 
