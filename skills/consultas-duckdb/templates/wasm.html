@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>duckdb-wasm</title>
+<style>body{font:14px/1.4 system-ui;margin:24px;background:#0b0b0c;color:#e8e8e8}
+pre{background:#151517;padding:12px;border-radius:8px;white-space:pre-wrap}</style>
+<h1>SQL en el navegador con DuckDB-WASM</h1>
+<p id="st">arrancando…</p>
+<pre id="out"></pre>
+<script type="module">
+// Plantilla medida (ver skill consultas-duckdb). Servir SIEMPRE por HTTP:
+//   python -m http.server 8899 --bind 127.0.0.1
+//   http://127.0.0.1:8899/wasm.html?f=datos.parquet
+// El fichero se lee por range requests: no se descarga entero en memoria.
+const FICHERO = new URLSearchParams(location.search).get('f') || 'datos.parquet';
+const SQL = `SELECT * FROM '${FICHERO}' LIMIT 5`;   // ← tu consulta aquí
+const st = document.getElementById('st'), out = document.getElementById('out');
+const marca = (t0) => +(performance.now() - t0).toFixed(0);
+
+try {
+  const t0 = performance.now();
+  const duckdb = await import('https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.29.0/+esm');
+  const tLib = marca(t0);
+
+  // El worker cross-origin NO arranca directo: hay que envolverlo en un Blob.
+  const bundle = await duckdb.selectBundle(duckdb.getJsDelivrBundles());
+  const workerUrl = URL.createObjectURL(new Blob(
+    [`importScripts("${bundle.mainWorker}");`], {type: 'text/javascript'}));
+  const db = new duckdb.AsyncDuckDB(new duckdb.ConsoleLogger(), new Worker(workerUrl));
+
+  const t1 = performance.now();
+  await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
+  const tInit = marca(t1);
+
+  const conn = await db.connect();
+  const t2 = performance.now();
+  await db.registerFileURL(FICHERO, new URL(FICHERO, location.href).href,
+                           duckdb.DuckDBDataProtocol.HTTP, false);
+  const tReg = marca(t2);
+
+  const t3 = performance.now();
+  const res = await conn.query(SQL);
+  const tQuery = marca(t3);
+  const filas = res.toArray();
+
+  const datos = {ok: true, motor: 'duckdb-wasm', version: duckdb.VERSION, fichero: FICHERO,
+    filas: filas.length, t_lib: tLib, t_init: tInit, t_register: tReg, t_query: tQuery,
+    muestra: JSON.parse(JSON.stringify(filas.slice(0, 3), (k, v) =>
+      typeof v === 'bigint' ? Number(v) : v))};
+  st.textContent = `listo · query ${tQuery} ms · ${filas.length} filas`;
+  out.textContent = JSON.stringify(datos, null, 1);
+  window.__bench = datos;              // ← lo que lee la verificación headless
+} catch (e) {
+  st.textContent = 'ERROR: ' + e.message;
+  window.__bench = {ok: false, error: String(e)};
+}
+</script>
+</html>
